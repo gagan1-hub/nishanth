@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression 
+
+# Dataset
+df = pd.DataFrame({
+    "area": [5, 7, 9, 10],
+    "price": [15000, 20000, 25000, 50000]
+})
+
+# Scatter plot
+plt.scatter(df["area"], df["price"])
+plt.xlabel("area")
+plt.ylabel("price")
+plt.show()
+
+# Model
+x = df[["area"]] 
+y = df["price"]
+model = LinearRegression().fit(x, y)
+
+# Test
+print("Predicted students:", model.predict(x))
